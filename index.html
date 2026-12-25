@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://tucha-team-test.zestycoral8.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="icon" href="./brand.png"><title>ТУЧА · Тестовый кабинет</title>
+<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="./auth.css">
+<link rel="stylesheet" href="./src/plots.css">
+<link rel="stylesheet" href="./src/hub.css">
+<link rel="stylesheet" href="./src/guide.css">
+<script src="./src/guide.js" defer></script>
+<script src="./src/plots.js" defer></script>
+<script src="./src/metrics.js" defer></script>
+<script src="./src/hub.js" defer></script>
+<script src="./auth.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<div id="workspace" hidden>
+<svg width="0" height="0" aria-hidden="true" class="sprites"><defs>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="view" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4v.1"/></symbol>
+</defs></svg>
+<div id="hub"></div>
+<div class="utility"><div class="frame between">
+<div class="account"><b>ТУЧА</b><span id="who"></span></div>
+<div class="actions-user">
+<button type="button" id="users" hidden>Пользователи</button>
+<button type="button" id="change">Сменить пароль</button>
+<button type="button" id="leave">Выйти</button>
+</div></div></div>
+<header><div class="frame">
+<div class="headline"><div class="brand" id="bookName">Отдел маркетинга</div><h1 id="pageName">Площадки</h1></div>
+<svg class="art" viewBox="0 0 460 180" aria-hidden="true">
+<path d="M-5 182a66 66 0 0 1 92-44 97 97 0 0 1 173-35 78 78 0 0 1 124 44 61 61 0 0 1 76 35" fill="#284c72"/>
+<g fill="none" stroke="#92dafb" stroke-width="1.5" stroke-dasharray="4 7"><path d="M29 124C-3 50 177 14 267 65s140 70 172 9"/></g>
+<g fill="#ed9220"><circle cx="40" cy="81" r="5"/><path d="M315 30l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g>
+<path d="M117 153a32 32 0 0 1-3-64 53 53 0 0 1 94-27 37 37 0 0 1 52 28 32 32 0 0 1-2 63" fill="#00a7ec"/>
+<path d="M133 138a32 32 0 0 1-2-64 53 53 0 0 1 94-27 37 37 0 0 1 52 28 32 32 0 0 1-2 63Z" fill="#c4eeff"/>
+<g stroke="#213b5c" stroke-width="4" stroke-linejoin="round"><path fill="#fff" d="M187 89V69a18 18 0 0 1 36 0v20h-10V69a8 8 0 0 0-16 0v20z"/><rect x="176" y="81" width="58" height="45" rx="8" fill="#ffab38"/></g>
+<path d="m201 89 2 14-7 1 13 15-2-14 7-1z" fill="#213b5c"/>
+<g fill="#bceaff"><circle cx="75" cy="33" r="3"/><circle cx="406" cy="103" r="5"/><path d="M344 130a12 12 0 0 1 1-24 19 19 0 0 1 37 0 12 12 0 1 1 1 24zM124 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+</svg>
+<button type="button" class="primary" id="add" hidden disabled><svg aria-hidden="true"><use href="#plus"/></svg><span id="addLabel">Добавить площадку</span></button>
+</div></header>
+<nav class="books" aria-label="Рабочие таблицы"><div class="frame" id="books"></div></nav>
+<main class="frame">
+<div id="noSheets" hidden>Сейчас вам не назначены рабочие листы. Обратитесь к администратору.</div>
+<div id="switcher" hidden>
+<label for="tabsSelect">Лист</label><select id="tabsSelect"></select>
+<div id="viewOptions"><span id="access"></span><span id="externalEdit" hidden></span></div>
+</div>
+<section id="offlineSection" hidden>
+<h2>Прямое подключение к таблицам пока недоступно</h2>
+<p>Вы можете переключаться между разделами. Для работы с записями понадобится подключение к Google Таблицам.</p>
+<div id="nativeSheet"></div>
+</section>
+<div id="localConflict" class="hbNotice" role="alert" hidden></div>
+<div id="platform" hidden>
+<div class="tabs"><button class="tab" id="all" aria-pressed="true">Все площадки <span id="total" class="counter">–</span></button><button class="tab" id="incomplete" aria-pressed="false">Нужно дополнить <span id="missing" class="counter">–</span></button></div>
+<div class="filters">
+<label class="search"><svg class="ico" aria-hidden="true"><use href="#search"/></svg><input id="query" type="search" aria-label="Поиск по площадкам" placeholder="Название или категория" autocomplete="off"></label>
+<select id="filter" aria-label="Фильтр по ответственному"><option value="">Все ответственные</option></select>
+<button type="button" class="square" id="reload" aria-label="Обновить список" title="Обновить список"><svg aria-hidden="true"><use href="#refresh"/></svg></button>
+</div>
+<div id="alert" role="alert" hidden><div id="alertText"></div><button id="retry">Повторить</button></div>
+<div id="saved" role="status" hidden></div>
+<div class="list">
+<div class="entry labels"><div>Площадка</div><div>Ответственный</div><div>Регистрация</div><div>Статус</div><div>Что дополнить</div><div></div></div>
+<div id="records"></div>
+<div id="empty" class="center" role="status"><p id="emptyLabel">Загружаем площадки…</p><button id="reset" hidden>Сбросить фильтры</button></div>
+</div><p id="note" aria-live="polite"></p>
+</div>
+<div id="generic" hidden>
+<div class="filters sheetFilters">
+<label class="search"><svg class="ico" aria-hidden="true"><use href="#search"/></svg><input id="sheetQuery" type="search" aria-label="Поиск по текущему листу" placeholder="Поиск по листу" autocomplete="off"></label>
+<button type="button" class="square" id="sheetReload" aria-label="Обновить лист" title="Обновить лист"><svg aria-hidden="true"><use href="#refresh"/></svg></button>
+</div>
+<div id="sheetError" class="warning" role="alert" hidden></div>
+<div id="sheetSaved" role="status" hidden></div>
+<div class="sheetScroll" tabindex="0" role="region" aria-label="Данные листа"><table id="dataTable"><thead></thead><tbody></tbody></table>
+<p id="sheetEmpty" class="center" role="status">Загружаем записи…</p>
+</div>
+<div class="between pager"><small id="rangeLabel" aria-live="polite"></small><div>
+<button type="button" id="previous">← Назад</button><button type="button" id="next">Далее →</button></div></div>
+</div>
+</main>
+<dialog id="rowCard" aria-labelledby="rowTitle">
+<div class="top between"><div><small id="rowCaption"></small><h2 id="rowTitle"></h2></div>
+<button type="button" id="rowClose" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+<form id="rowForm" method="dialog" autocomplete="off">
+<div class="fields"><fieldset id="rowFields"></fieldset></div>
+<div class="actions"><div id="rowError" role="alert" hidden></div><div class="between">
+<button id="rowCancel" type="button">Отмена</button><button id="toReview" type="button" hidden>На проверку</button><button id="rowSave" class="primary" type="submit">Сохранить</button>
+</div></div></form></dialog>
+<dialog id="card" aria-labelledby="title">
+<div class="top between"><div><small id="caption">Карточка площадки</small><h2 id="title">Новая площадка</h2></div><button id="close" type="button" aria-label="Закрыть"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+<p id="loadingCard" role="status">Загружаем карточку…</p>
+<form id="editor" method="dialog" autocomplete="off" hidden>
+<div class="fields">
+<div class="warning" id="hint" hidden></div>
+<fieldset id="fieldset">
+<section><div class="grid">
+<label class="wide">Название площадки<input name="name" required maxlength="180" placeholder="Например, каталог компаний"></label>
+<label>Категория<select name="category"></select></label>
+<label>Ответственный<select name="owner" required></select></label>
+<label>Статус<select name="status"></select></label>
+<label>Дата регистрации<input name="registered" type="date"></label>
+</div></section>
+
+<section><h3>Дополнительно</h3><div class="grid">
+<label class="wide">Для чего площадка<textarea name="purpose" rows="2"></textarea></label>
+</div></section>
+</fieldset></div>
+<div class="actions"><div id="fail" role="alert" hidden></div>
+<div class="between"><button type="button" id="cancel">Отмена</button><button type="submit" class="primary" id="save">Сохранить</button></div></div>
+</form>
+</dialog>
+</div>
+<noscript>Разрешите JavaScript для входа в кабинет.</noscript></body>
+</html>
