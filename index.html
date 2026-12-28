@@ -488,13 +488,21 @@ main{padding-top:8px}.grid{grid-template-columns:1fr}.tab{gap:5px}.tabs{gap:14px
 .tryInner{padding:clamp(24px,4vw,42px) clamp(22px,4vw,48px) 25px}
 .tryInner h1{font-size:clamp(30px,3vw,39px);outline:none}
 .tryLead{line-height:1.45;font-size:17px;color:#516c89;max-width:620px;margin-top:11px}
-.tryRoles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:27px 0}
+.tryRoles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:27px 0}
 .tryRoles button{font-weight:400;text-align:left;background:#fff;display:flex;flex-direction:column;align-items:start;justify-content:start;padding:22px;border:1.5px solid #d2e0ec;border-radius:17px;gap:0;transition:border-color .15s,background .15s,box-shadow .15s}
 .tryRoles button:hover,.tryRoles button:focus-visible{border-color:#209bde;background:#f6fcff;box-shadow:0 4px 14px #187ab211}
 .tryRoles strong{font-size:clamp(18px,2.1vw,22px);line-height:1.18;letter-spacing:-.03em}
 .tryAvatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;color:#105588;background:#d9f1ff;margin-bottom:16px}
 .tryRoles button:nth-child(2) .tryAvatar{background:#ffedd5;color:#954707}
-.tryRoles button:last-child .tryAvatar{background:#203e61;color:#fff}
+#demoAccess{width:min(450px,94vw);padding:24px;max-height:90dvh;overflow:auto}
+#demoGrants{display:block;max-height:none}
+#demoGrants p{margin:12px 0;color:#516c89}
+#grantFields{display:grid;gap:2px;margin:12px 0 20px}
+#grantFields label{display:flex;align-items:center;gap:12px;min-height:42px;padding:8px;color:#19395c;font-size:16px;cursor:pointer}
+#grantFields label:hover{background:#eff7fe;border-radius:10px}
+#grantFields input{margin:0;width:20px;height:20px;accent-color:#105588;cursor:pointer}
+#demoGrants button.primary{background:#19395c;color:#fff}
+#demoGrants button.primary:hover{background:#105588}
 .tryName,.tryHint{font-size:15px;line-height:1.4;color:#516c89}
 .tryName{margin-top:5px}.tryHint{color:#2b4664;margin:16px 0 20px}
 .tryGo{margin-top:auto;color:#0668ad;font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px}
@@ -527,17 +535,24 @@ main{padding-top:8px}.grid{grid-template-columns:1fr}.tab{gap:5px}.tabs{gap:14px
     </div>
     <div class="tryInner">
       <h1 id="welcomeTitle" tabindex="-1">Выберите роль</h1>
-      <p class="tryLead">Начните с участника, отправьте задачу на проверку и смените роль, чтобы принять работу.</p>
+      <p class="tryLead">Отправьте задачу на проверку как сотрудник. Затем смените роль и примите работу как руководитель.</p>
       <div class="tryRoles">
-        <button data-role="member"><span class="tryAvatar">АО</span><strong>Участник</strong><span class="tryName">Анна Орлова</span><span class="tryHint">Создать задачу и отправить результат на проверку</span><span class="tryGo">Открыть <span aria-hidden="true">→</span></span></button>
-        <button data-role="reviewer"><span class="tryAvatar">ИС</span><strong>Проверяющий</strong><span class="tryName">Илья Серов</span><span class="tryHint">Вернуть задачу на доработку или закрыть и отправить в архив</span><span class="tryGo">Открыть <span aria-hidden="true">→</span></span></button>
-        <button data-role="admin"><span class="tryAvatar">ДВ</span><strong>Администратор</strong><span class="tryName">Дарья Волкова</span><span class="tryHint">Посмотреть сводку, бюджет и историю изменений команды</span><span class="tryGo">Открыть <span aria-hidden="true">→</span></span></button>
+        <button data-role="member"><span class="tryAvatar">АО</span><strong>Сотрудник</strong><span class="tryName">Анна Орлова</span><span class="tryHint">Создать задачу, внести расходы и отправить результат на проверку</span><span class="tryGo">Открыть <span aria-hidden="true">→</span></span></button>
+        <button data-role="admin"><span class="tryAvatar">ДВ</span><strong>Руководитель</strong><span class="tryName">Дарья Волкова</span><span class="tryHint">Вернуть задачу на доработку или закрыть её, посмотреть сводку и настроить доступ</span><span class="tryGo">Открыть <span aria-hidden="true">→</span></span></button>
       </div>
-      <div class="tryFoot"><p>Данные вымышлены. Вход без пароля. Изменения видны только в этом браузере.<br>Для теста используйте вымышленные имена и контакты.</p><button id="restartDemo" type="button">Сбросить демо</button></div>
+      <div class="tryFoot"><p>Данные вымышлены. Изменения видны только в этом браузере.<br>Переключаться между ролями можно без пароля.</p><button id="restartDemo" type="button">Сбросить демо</button></div>
       <p id="demoFeedback" role="status"></p>
     </div>
   </div>
 </main>
+<dialog id="demoAccess" aria-labelledby="accessTitle">
+  <form method="dialog" id="demoGrants">
+    <h2 id="accessTitle">Доступ сотрудника</h2>
+    <p>Выберите, какие разделы увидит Анна Орлова. Задачи и справочник доступны всегда.</p>
+    <div id="grantFields"></div>
+    <div class="tryFoot"><button type="button" id="grantCancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div>
+  </form>
+</dialog>
 
 <div id="workspace" hidden>
 <svg width="0" height="0" aria-hidden="true" class="sprites"><defs>
@@ -574,7 +589,7 @@ main{padding-top:8px}.grid{grid-template-columns:1fr}.tab{gap:5px}.tabs{gap:14px
 </div></header>
 <nav class="books" aria-label="Рабочие таблицы"><div class="frame" id="books"></div></nav>
 <main class="frame">
-<div id="noSheets" hidden>Сейчас вам не назначены рабочие листы. Обратитесь к администратору.</div>
+<div id="noSheets" hidden>Сейчас вам не назначены рабочие листы. Обратитесь к руководителю.</div>
 <div id="switcher" hidden>
 <label for="tabsSelect">Лист</label><select id="tabsSelect"></select>
 <div id="viewOptions"><span id="access"></span><span id="externalEdit" hidden></span></div>
@@ -1252,10 +1267,10 @@ function headerMenu(){
  const opts=box('hbAccount');
  const history=btn('Журнал изменений',()=>go('history'),'hbNavItem','calendar');
  history.dataset.page='history';opts.append(history);
- if(user.admin)opts.append(btn('Участники демо',()=>{toggleMenu(false);window.adminPanel()},'hbNavItem','team'));
+ if(user.admin)opts.append(btn('Доступ сотрудника',()=>{toggleMenu(false);window.adminPanel()},'hbNavItem','team'));
  const person=el('details','hbProfile'),head=el('summary','hbPerson');
  const name=user.name||user.login||'';
- head.append(el('span','hbAvatar',name.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase()),box('hbPersonTxt',el('b','',name),el('small','',user.admin?'Администратор':user.reviewer?'Проверяющий':'Участник')),icon('right'));
+ head.append(el('span','hbAvatar',name.split(' ').map(s=>s[0]).slice(0,2).join('').toUpperCase()),box('hbPersonTxt',el('b','',name),el('small','',user.admin?'Руководитель':'Сотрудник')),icon('right'));
  person.append(head,btn('Сбросить демо',()=>{toggleMenu(false);window.resetExamples()}),btn('Сменить роль',()=>window.logout()));opts.append(person);
  return box('hbSide',box('hbLogoLine',logo,tiny('close','Закрыть меню',()=>toggleMenu(false))),list,opts);
 }
@@ -1373,7 +1388,7 @@ function go(k,view,tab,focus,recalculate=false){
  if(activeView==='all'){directory();return}
  if(activeView==='guide'){help(tab||direct,id);return}
  if(activeView==='table'&&direct){space.hidden=false;changed(direct,focus);return}
- if(!catalog.length){pane.append(box('hbBlank',el('p','','Вам пока не открыли вкладки. Обратитесь к администратору.')));return}
+ if(!catalog.length){pane.append(box('hbBlank',el('p','','Вам пока не открыли вкладки. Обратитесь к руководителю.')));return}
  const keys=(k==='overview'?Object.keys(sources).filter(s=>s!=='archive'):needed[k]||[]).filter(s=>source[s]);
  if(k!=='mailings')toolbar.append(chooseMonth());
  const refresh=tiny('refresh','Обновить данные',()=>go(k));toolbar.append(refresh);
@@ -1486,7 +1501,7 @@ async function help(tab,id){
     {title:'Как сдать задачу в кабинете',lines:[
      'Откройте «Задачи» → «Записи» или выберите «Мои задачи». Нажмите на нужную строку.',
      'Опишите результат в комментарии. Нажмите «На проверку».',
-     'Проверяющий открывает «Задачи» → «На проверке» и нажимает «Проверить». Для исправлений выбирает «На доработке», пишет замечания и сохраняет изменения.',
+     'Руководитель открывает «Задачи» → «На проверке» и нажимает «Проверить». Для исправлений выбирает «На доработке», пишет замечания и сохраняет изменения.',
      user.live?'«Готово и в архив» переносит задачу из листа «Задачи» в «Архив Задачи». ':'Кнопка «Готово» закрывает задачу. В локальном режиме правки остаются в кабинете.',
 
      'После исправлений отправьте задачу на проверку повторно. Закрытые записи собраны в разделе «Готово».'+(source.archive?' Вкладка «Архив» открывает сам архив.':'')
@@ -1822,8 +1837,8 @@ window.demoSeed = function () {
   tab('marketing:4', 'Площадки', ['Название', 'Категория', 'Ответственный', 'Дата регистрации', 'Статус', 'Назначение'], [], [3]);
   tab('marketing:5', 'Правила', ['Раздел', 'Подсказка'], [
     ['Как устроена демоверсия', 'Все люди, задачи и показатели вымышлены. Для примеров используйте только придуманные сведения. Не вводите личные данные, ссылки или данные для входа.'],
-    ['Как попробовать разные роли', 'Анна Орлова выполняет задачи. Илья Серов проверяет результаты и может вернуть задачу с замечанием. Дарья Волкова может посмотреть список пользователей и их права.'],
-    ['Как проверить задачу', 'Откройте карточку «Подготовить афишу открытой мастерской». Опишите результат в комментарии и отправьте задачу на проверку. Найдите её по номеру в списке проверяющего.'],
+    ['Как попробовать обе роли', 'Сотрудник Анна Орлова отправляет результат на проверку. Руководитель Дарья Волкова возвращает задачу на доработку или закрывает её и переносит в архив. В разделе «Доступ сотрудника» руководитель выбирает, какие разделы видит сотрудник.'],
+    ['Как проверить задачу', 'Откройте карточку «Подготовить афишу открытой мастерской». Опишите результат в комментарии и отправьте задачу на проверку. Нажмите «Сменить роль», выберите «Руководитель» и найдите задачу во вкладке «На проверке».'],
     ['Как сравнить расходы', 'В сводке выберите предыдущий месяц. В разделе «Бюджет» сравните план с фактическими суммами. По статье «Чаты» учтены опубликованные размещения.'],
     ['Как найти пропуски', 'Откройте записи в разделе «Площадки» и включите фильтр незаполненных карточек. Укажите назначение площадки «Галерея во дворе» и проверьте счётчик.'],
     ['Как читать графики', 'Данные охватывают текущий месяц и восемь предыдущих. Сводка задач показывает открытые задачи на сегодня. Сводка рассылок учитывает оба списка за всё время.']
@@ -1867,10 +1882,15 @@ window.demoSeed = function () {
 (() => {
   'use strict';
   const STORE = 'tucha-demo.workspace.v1';
-  const people = {member:'Анна Орлова', reviewer:'Илья Серов', admin:'Дарья Волкова'};
-  const names = Object.values(people);
+  const people = {member:'Анна Орлова', admin:'Дарья Волкова'};
+  // Keep the other sample colleague in the records and assignment lists only.
+  const names = [people.member,'Илья Серов',people.admin];
   const tasks = 'marketing:1', archive = 'marketing:2', budget = 'marketing:3';
   const registry = 'marketing:4', mine = 'marketing:mine';
+  const sections = [
+    ['Бюджет',[budget]],['Площадки',[registry]],['Рассылки',['mailings:1','mailings:2']],
+    ['Районные чаты',['chats:1']],['СтаNция',['station:1']],['Рейтинги',['ratings:1']],['Отзывы',['reviews:1']]
+  ];
   const required = {
     [tasks]:[2], [budget]:[0,1,2], 'station:1':[0,2,10], 'chats:1':[0],
     'ratings:1':[0,1,2], 'mailings:1':[0,2,4], 'mailings:2':[0,2,4]
@@ -1907,7 +1927,7 @@ window.demoSeed = function () {
       history.push({ts:Date.now()-(history.length+1)*3600000,name:r.values[3] || names[0],
         tab:tasks,n:r.row,task:r.values[0],action:'Изменение',field:'Статус',old:'В работе',value:'На проверке'});
     }
-    return {tabs,platforms,history};
+    return {tabs,platforms,history,hiddenForMember:[]};
   }
 
   function persist() {
@@ -1932,6 +1952,12 @@ window.demoSeed = function () {
       try {
         const saved = raw && JSON.parse(raw);
         if (saved?.tabs?.[tasks]?.rows && saved.tabs[archive]?.rows && saved.platforms && saved.history) {
+          // Retain earlier test records, updating only the built-in guide.
+          if(!Array.isArray(saved.hiddenForMember)){
+            saved.hiddenForMember=[];
+            const rules=window.demoSeed().tabs.find(t=>t.key==='marketing:5');
+            saved.tabs['marketing:5']?.rows.forEach((r,i)=>{if(rules.rows[i])r.values=rules.rows[i]});
+          }
           snapshot = raw;
           state = saved;
           return;
@@ -1943,9 +1969,20 @@ window.demoSeed = function () {
   }
   const tab = key => Object.hasOwn(state.tabs,key) ? state.tabs[key] : fail('NOT_FOUND');
   const canEdit = t => t.key !== archive && (t.key === registry || !!t.editable);
-  const reviewer = () => role !== 'member';
+  const reviewer = () => role === 'admin';
+  const visible = (key,id=role) => id==='admin'||!state.hiddenForMember.includes(key);
+  function grants() {
+    if(role!=='admin')fail('ACCESS_DENIED');
+    return sections.map(([title,keys])=>({title,enabled:visible(keys[0],'member')}));
+  }
+  function setGrants(values){
+    if(role!=='admin'||!Array.isArray(values)||values.length!==sections.length||values.some(v=>typeof v!=='boolean'))fail('ACCESS_DENIED');
+    state.hiddenForMember=sections.flatMap(([,keys],i)=>values[i]?[]:keys);
+    persist();
+    return true;
+  }
   function catalogFor(id) {
-    const catalog = Object.values(state.tabs).map(t => ({
+    const catalog = Object.values(state.tabs).filter(t=>visible(t.key,id)).map(t => ({
       key:t.key,book:t.book,title:t.title,hidden:!!t.hidden,special:t.key === registry,
       access:canEdit(t) ? 'edit' : 'read',editable:canEdit(t)
     }));
@@ -1953,7 +1990,7 @@ window.demoSeed = function () {
     return catalog;
   }
   function profile(id) {
-    return {role:id,name:people[id],admin:id === 'admin',reviewer:id !== 'member',
+    return {role:id,name:people[id],admin:id === 'admin',reviewer:id === 'admin',
       rights:Object.fromEntries(catalogFor(id).map(t => [t.key,t.access]))};
   }
   function session() {
@@ -2117,11 +2154,13 @@ window.demoSeed = function () {
   }
   const methods = {
     sheetPage:page,sheetWrite:write,listPlatforms,getPlatform,savePlatform,guide,
-    changes:() => state.history,members:() => Object.keys(people).map(profile)
+    changes:() => state.history.filter(h=>visible(h.tab)),members:() => Object.keys(people).map(profile),grants,setGrants
   };
   window.rpc = async (method,...args) => {
     if (!Object.hasOwn(methods,method)) fail('ACCESS_DENIED');
     load();
+    if(['listPlatforms','getPlatform','savePlatform'].includes(method)&&!visible(registry))fail('ACCESS_DENIED');
+    if(['sheetPage','sheetWrite','guide'].includes(method)&&!visible(args[0]))fail('ACCESS_DENIED');
     return copy(methods[method](...args));
   };
   window.demoApi = {select,reset,get persistent() { return !!storage; }};
@@ -2174,14 +2213,14 @@ function options(control, choices, placeholder, value=''){
 function errorText(err){
   if(err?.code==='UNCERTAIN')return err.message||'Запись не подтверждена. Сначала проверьте данные в таблице.';
   const messages={
-    ACCESS_DENIED:'Нет доступа к этому разделу. Проверьте права у администратора.',
-    CONFIGURATION:'Не завершена настройка реестра. Обратитесь к администратору.',
+    ACCESS_DENIED:'Нет доступа к этому разделу. Проверьте права у руководителя.',
+    CONFIGURATION:'Не завершена настройка реестра. Обратитесь к руководителю.',
     NOT_FOUND:'Запись не найдена. Обновите список и откройте карточку заново.',
     STALE:'Запись изменилась. Обновите список и откройте карточку заново.',
     DUPLICATE:'Площадка уже есть в реестре. Найдите её по названию или адресу.',
     VALIDATION:'Проверьте значения полей и формат даты.',
     BUSY:'Сейчас сохраняется другая запись. Повторите попытку через несколько секунд.',
-    RANGE_FULL:'В реестре нет места для новых строк. Обратитесь к администратору.',
+    RANGE_FULL:'В реестре нет места для новых строк. Обратитесь к руководителю.',
     STORAGE:'Таблица недоступна. Проверьте доступ и повторите попытку.'
   };
   const msg=String(err?.code||err?.message||'');
@@ -2733,7 +2772,7 @@ $('rowForm').onsubmit=async e=>{
 (() => {
  'use strict';
  const $=id=>document.getElementById(id);
- const roles={member:'Участник',reviewer:'Проверяющий',admin:'Администратор'};
+ const roles={member:'Сотрудник',admin:'Руководитель'};
  function pick(){
    $('workspace').classList.remove('drawerOn');
    $('workspace').hidden=true;$('welcome').hidden=false;
@@ -2758,7 +2797,26 @@ $('rowForm').onsubmit=async e=>{
    if(!window.confirm('Удалить ваши изменения в демоверсии и вернуть учебные примеры?'))return;
    window.demoApi.reset();pick();$('demoFeedback').textContent='Учебные примеры восстановлены.';
  }
- window.logout=pick;window.adminPanel=pick;window.resetExamples=reset;
+ window.logout=pick;window.resetExamples=reset;
+ window.adminPanel=async()=>{
+   const entries=await window.rpc('grants');
+   const fields=$('grantFields');
+   fields.replaceChildren();
+   for(const {title,enabled} of entries){
+     const label=document.createElement('label'),check=document.createElement('input');
+     check.type='checkbox';check.checked=enabled;
+     label.append(check,document.createTextNode(title));fields.append(label);
+   }
+   $('demoAccess').showModal();
+ };
+ $('grantCancel').onclick=()=>$('demoAccess').close();
+ $('demoGrants').onsubmit=async e=>{
+   e.preventDefault();
+   await window.rpc('setGrants',Array.from($('grantFields').querySelectorAll('input'),input=>input.checked));
+   $('demoAccess').close();
+   const note=document.querySelector('.tryBar span');
+   note.textContent='Доступ сохранён. Выберите «Сотрудник», чтобы проверить.';
+ };
  $('restartDemo').onclick=reset;
  for(const el of document.querySelectorAll('#welcome [data-role]'))el.onclick=()=>enter(el.dataset.role);
 })();
