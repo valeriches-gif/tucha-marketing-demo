@@ -517,6 +517,88 @@ main{padding-top:8px}.grid{grid-template-columns:1fr}.tab{gap:5px}.tabs{gap:14px
 @media(max-width:790px){.tryRoles{grid-template-columns:1fr;gap:12px;margin:20px 0}.tryRoles button{display:grid;align-items:center;grid-template-columns:auto 1fr auto;column-gap:13px;padding:16px}.tryAvatar{grid-column:1;grid-row:1/3;margin:0}.tryRoles strong{grid-area:1/2}.tryName{grid-area:2/2;margin-top:1px}.tryGo{grid-area:1/3/3/4;align-self:center;margin:0}.tryHint{grid-area:3/2/4/4;margin:7px 0 0}.trySky{right:-70px}.tryBar span{display:none}.tryBrand img{width:55px;height:55px}}
 @media(max-width:550px){#welcome{padding:10px}.tryPane{border-radius:19px}.tryHero{padding:18px 17px;justify-content:space-between;gap:6px}.tryBrand{gap:10px}.tryBrand span{font-size:13px}.tryBrand strong{font-size:21px}.tryBrand img{width:47px;height:47px}.trySky{display:none}.tryBadge{padding:4px 9px;font-size:12px}.tryInner{padding:22px 15px 16px}.tryLead{font-size:15px}.tryRoles button{padding:14px 12px;column-gap:10px}.tryRoles strong{font-size:17px}.tryName,.tryHint{font-size:14px}.tryAvatar{width:36px;height:36px;font-size:14px}.tryHint{grid-column:1/-1;margin-top:9px}.tryGo{font-size:14px}.tryFoot{display:grid;justify-items:start;font-size:13px}.tryBar{gap:7px}.tryBar button{white-space:normal;font-size:13px;line-height:1.15}.tryBar b{font-size:14px}}
 @media(max-width:400px){.tryGo{font-size:0}.tryGo span{font-size:19px}.tryBrand span{font-size:12px}.tryBadge{padding:3px 6px}}
+
+.decReport{padding-bottom:32px;--navy:#153955;--strong:#0d365e}
+.decIntro{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:#516581;margin:2px 0 12px}
+.decIntro b{color:var(--navy);font-size:16px}
+.decMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.hbContent:has(.decReport) .decQuick{display:none}
+.hbContent:has(.decReport) .tryBar>div{flex:1}
+.hbContent:has(.decReport) .tryBar button{flex-grow:0}
+.decMetric{color:#193858;position:relative;background:#fff;border:1px solid #d5e0ec;padding:16px 21px 17px;border-radius:16px;flex-direction:column;align-items:stretch;text-align:left;gap:5px}
+.decMetric:hover{border-color:#52a1d2;background:#f7fcff}
+.decMetric[aria-pressed=true]{background:#153958;border-color:#153958;color:white;box-shadow:0 6px 13px #122e4712}
+.decMetric b{font-size:15px;letter-spacing:0}
+.decMetric strong{line-height:1.13;font-size:32px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.decMetric strong small{font-size:18px;letter-spacing:0}
+.decMetric small{color:#516a82;font-size:13px}
+.decMetric[aria-pressed=true] small{color:#d8e6f4}
+.decTrack{height:5px;background:#dfeaf4;border-radius:6px;margin:6px 0 4px;overflow:hidden}
+.decTrack i{display:block;height:100%;background:#009acb;border-radius:inherit}
+.decMetric[aria-pressed=true] .decTrack{background:#38597a}
+.decMetric[aria-pressed=true] i{background:#ffab43}
+.decBody h2{color:#193a5d;font-size:22px}
+.decBody .hbNote{font-size:14px;margin-top:5px}
+.decFilters{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px;margin:18px 0 12px;align-items:center}
+.decFilters :is(input,select){border:1px solid #cad9e8;border-radius:9px;min-width:0;width:100%;padding:10px 11px;background:white;color:#1c3e60;font-size:14px;height:43px}
+.decFilters button{font-size:14px;color:#07689b;padding:6px 8px}
+.decTally{font-weight:550;font-size:13px;color:#4a6680;line-height:1.55;border-bottom:1px solid #dbe5ed;padding-bottom:12px}
+.decEntry{border-bottom:1px solid #e6ecf1}
+.decEntry:last-child{border:none}
+.decLine{cursor:pointer;list-style:none;padding:14px 5px;display:grid;grid-template-columns:58px minmax(0,1fr) auto 18px;gap:12px;align-items:center}
+.decLine::-webkit-details-marker{display:none}
+.decEntry[open],.decLine:hover{background:#f4f9fe}
+.decEntry[open] .decLine svg{transform:rotate(90deg)}
+.decLine svg{color:#6890ad;width:16px;height:16px}
+.decSubject,.decInfo span{min-width:0;overflow-wrap:anywhere}
+.decSubject b,.decSubject small{display:block}
+.decSubject b{font-size:15px;font-weight:650;color:#12375b}
+.decSubject small{margin-top:3px;color:#526b86;font-size:13px}
+.decNumber{font-size:13px;color:#426489;font-weight:650;font-variant-numeric:tabular-nums}
+.decStage{padding:5px 11px;font-size:13px;font-weight:650;border-radius:30px;background:#fff0d9;color:#864c00}
+.decStage[data-tone=done]{color:#026350;background:#def6ec}
+.decStage[data-tone=pending]{color:#8f3347;background:#fce7eb}
+.decDetail{padding:0 32px 16px 75px;font-size:14px}
+.decInfo{display:grid;grid-template-columns:124px minmax(0,1fr);margin:7px 0;gap:6px}
+.decInfo b{color:#526b86;font-weight:600}
+.decOpen{padding:5px 12px;font-size:14px;min-height:36px;border:1px solid #cce4f4;color:#135a8e;background:#fff;margin-top:6px}
+.decShortcut{width:100%;display:flex;justify-content:space-between;background:#eff8ff;color:#0c527b;text-align:left;padding:13px 17px;gap:6px;margin:0 0 20px;font-size:16px}
+.decShortcut small{font-size:14px;font-weight:500;color:#3d5f7c}
+.tryBar .decQuick{margin-left:auto;background:#173c60;color:white;border:1px solid #173c60}
+.tryBar .decQuick:hover{background:#19548a}
+.hbView.decNav{color:#076287;background:#ebf8fd}
+.hbView.decNav[aria-pressed=true]{color:white;background:#183f62}
+@media(max-width:910px){
+ .decMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .decMetric{padding:15px}.decFilters{grid-template-columns:1fr 1fr auto}.decSearch{grid-column:1/-1}
+ .decShortcut{flex-wrap:wrap}
+}
+@media(max-width:640px){
+ .hbContent:has(.decReport) .hbTop{flex-direction:row;align-items:center;padding:11px 0}
+ .hbContent:has(.decReport) .hbTools{width:auto}
+ .hbContent:has(.decReport) .hbViewTabs{flex-wrap:nowrap;overflow-x:auto;margin:0 0 7px;scrollbar-width:thin}
+ .hbContent:has(.decReport) .decNav{order:-1}
+ .hbContent:has(.decReport) .hbView{white-space:nowrap;flex:none}
+ .decMetrics{gap:6px;margin-bottom:10px}.decMetric{padding:12px 8px;border-radius:12px;min-height:94px;justify-content:flex-start}
+ .decMetric b{font-size:12px}.decMetric strong{font-size:23px}.decMetric strong small{font-size:12px}
+ .decMetric>small{display:none}.decTrack{height:4px;margin-bottom:0}
+ .decBody.hbBlock{padding:14px}.decBody h2{font-size:20px}.decIntro,.decIntro b,.decBody .hbNote{font-size:13px}
+ .decLine{grid-template-columns:minmax(0,1fr) auto 16px;gap:6px;padding:13px 2px}
+ .decStage{grid-column:2;grid-row:1;font-size:12px;padding:3px 8px}
+ .decLine svg{grid-column:3;grid-row:1}.decSubject{grid-row:2;grid-column:1/-1}
+ .decSubject b{font-size:14px}.decSubject small{font-size:12px}.decDetail{padding:0 6px 14px;font-size:13px}
+ .decInfo{grid-template-columns:1fr;gap:2px}
+ .decFilters{grid-template-columns:minmax(0,1fr) auto;gap:7px;margin:13px 0}
+ .decFilters select:first-of-type{grid-column:1/-1}.decFilters :is(input,select){font-size:14px;height:41px;padding:8px}
+ .decTally{font-size:12px}.tryBar{flex-wrap:wrap}.tryBar>div{flex:1 0 100%}
+ .tryBar .decQuick{margin-left:0}.tryBar button{flex-grow:1}.decShortcut{font-size:15px;padding:11px 13px}
+ .decShortcut small{font-size:13px}
+}
+.decRelated{margin:12px 0 6px}
+.decJump{color:#155983;display:flex;width:100%;text-align:left;padding:7px 2px;font-size:14px;justify-content:flex-start;line-height:1.35;overflow-wrap:anywhere;white-space:normal}
+.decJump small{margin-left:auto;white-space:nowrap}
+.decJump svg{width:15px;height:15px}
+@media(max-width:640px){.decJump{align-items:flex-start;display:grid;grid-template-columns:1fr 18px;gap:3px}.decJump svg{grid-column:2;grid-row:1}.decJump small{grid-column:1;margin:0}}
 </style></head>
 <body>
 <main id="welcome" aria-labelledby="welcomeTitle">
@@ -540,6 +622,7 @@ main{padding-top:8px}.grid{grid-template-columns:1fr}.tab{gap:5px}.tabs{gap:14px
         <button data-role="member"><span class="tryAvatar">АО</span><strong>Сотрудник</strong><span class="tryName">Анна Орлова</span><span class="tryHint">Создать задачу, внести расходы и отправить результат на проверку</span><span class="tryGo">Открыть <span aria-hidden="true">→</span></span></button>
         <button data-role="admin"><span class="tryAvatar">ДВ</span><strong>Руководитель</strong><span class="tryName">Дарья Волкова</span><span class="tryHint">Вернуть задачу на доработку или закрыть её, посмотреть сводку и настроить доступ</span><span class="tryGo">Открыть <span aria-hidden="true">→</span></span></button>
       </div>
+      <button type="button" class="decShortcut" id="decemberDemo"><b>Итоги отдела за декабрь →</b><small>KPI, личные и совместные задачи</small></button>
       <div class="tryFoot"><p>Данные вымышлены. Изменения видны только в этом браузере.<br>Переключаться между ролями можно без пароля.</p><button id="restartDemo" type="button">Сбросить демо</button></div>
       <p id="demoFeedback" role="status"></p>
     </div>
@@ -1336,6 +1419,128 @@ function chooseMonth(){
  prev.disabled=select.selectedIndex===0;next.disabled=select.selectedIndex===48;
  return box('hbDate',prev,box('hbDateMid',icon('calendar'),select),next);
 }
+// Included only in the browser demo. Reads the same local rows as the task editor.
+let monthChoice='kpi', monthPerson='', yearFilter='', stageFilter='', keyword='';
+function decemberHome(){
+ const tab=inGroup('tasks').find(t=>t.key==='marketing:6');
+ if(tab)go('tasks','december',tab);
+}
+async function decemberReport(id,plan){
+ title.textContent='Итоги отдела';
+ if(monthPerson!==user.name){
+   monthChoice='kpi';monthPerson=user.name;yearFilter=stageFilter=keyword='';
+ }
+ toolbar.append(tiny('refresh','Обновить итоги',decemberHome));
+ const wait=el('div','hbWait','Собираем итоги…');
+ wait.setAttribute('role','status');pane.append(wait);readState('loading');
+ const tabs=[plan,source.tasks,source.archive].filter(Boolean);
+ const result=await loadGroup(tabs,id,t=>loadTab(t));
+ if(id!==serial)return;
+ pane.replaceChildren();
+ if(tabs.length!==3||result.some(r=>r.status==='rejected')){
+   readState('error');pane.append(el('div','hbNotice','Не удалось получить все записи. Обновите итоги.'));return;
+ }
+ readState('ready');
+ const [kpi,tasks,archive]=result.map(r=>r.value);
+ const records=new Map();
+ // Explicit cohort: dates on unrelated records or repeat appearances in the archive do not change membership.
+ for(const [tab,rows] of [[source.tasks,tasks],[source.archive,archive]])for(const {n,values:v} of rows){
+   const code=Number(v[0]);if(!Number.isInteger(code)||code<101||code>136)continue;
+   records.set(code,{tab,n,code,ref:'№ '+code,title:v[2],stage:v[4],owner:v[3]||'Без ответственного',
+     helper:v[17],group:v[1],fact:v[11]||v[16]||v[9],date:v[8],v});
+ }
+ const team=[...records.values()].sort((a,b)=>a.code-b.code);
+ const mine=team.filter(r=>r.owner===user.name&&!r.helper);
+ const joint=team.filter(r=>r.helper&&[r.owner,r.helper].includes(user.name));
+ const origin=i=>i>=17?'Новая инициатива':i===6?'Совещание и перенос':[1,2,3,4,5,8,13].includes(i)?'Совещание':'Перенос';
+ const goals=kpi.filter(r=>/^KPI\s+\d+$/i.test(r.values[0])).map(({n,values:v})=>({
+   n,tab:plan,ref:v[0],title:v[1],stage:v[2],date:v[3],fact:v[4],owner:v[7],group:origin(Number(v[0].split(' ')[1])),v
+ }));
+ const sets={kpi:goals,team,mine,joint};
+ const done=r=>r.stage==='Готово';
+ const counts=list=>list.filter(done).length;
+ const report=box('decReport');
+ const intro=box('decIntro',el('b','','Декабрь 2026'),el('span','',user.name));
+ const metrics=box('decMetrics');
+ const body=box('hbBlock decBody');report.append(intro,metrics,body);pane.append(report);
+ const modes=[['kpi','KPI отдела','Показатели декабря'],['team','Задачи отдела','Вся команда'],['mine','Мои задачи','Один исполнитель'],['joint','Совместные задачи','Вместе с коллегами']];
+ const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)?s.slice(8)+'.'+s.slice(5,7):s||'Без срока';
+ const norm=s=>String(s||'').trim().toLowerCase().replace(/ё/g,'е');
+ function drawRows(){
+   metrics.replaceChildren();body.replaceChildren();
+   for(const [key,name,hint] of modes){
+     const rows=sets[key],ready=counts(rows);
+     const tile=btn('',()=>{monthChoice=key;yearFilter=stageFilter=keyword='';drawRows();metrics.querySelector('[aria-pressed=true]').focus({preventScroll:true})},'decMetric');
+     tile.dataset.group=key;tile.setAttribute('aria-pressed',String(monthChoice===key));
+     const bar=el('div','decTrack'),fill=el('i');fill.style.width=(rows.length?100*ready/rows.length:0)+'%';bar.append(fill);
+     const number=parts(el('strong'),el('span','',String(ready)),el('small','',' из '+rows.length));
+     tile.append(el('b','',name),number,bar,el('small','',hint));
+     tile.setAttribute('aria-label',name+' · готово '+ready+' из '+rows.length);
+     metrics.append(tile);
+   }
+   const list=sets[monthChoice],isKpi=monthChoice==='kpi';
+   const hint=isKpi?'Откройте строку, чтобы увидеть цель, результат и связанные задачи.':
+     monthChoice==='team'?'Личные и совместные задачи уже входят в итог отдела. Каждая учтена один раз.':
+     monthChoice==='mine'?'В этих задачах '+user.name+' — единственный исполнитель.':
+     'В этих задачах '+user.name+' и коллеги работали вместе. У каждой задачи указаны оба участника.';
+   const heading={kpi:'Показатели месяца',team:'Задачи отдела',mine:'Мои задачи за декабрь',joint:'Совместные задачи'}[monthChoice];
+   const filter=box('decFilters'),search=el('input','decSearch');
+   search.type='search';search.value=keyword;search.placeholder='Поиск по названию или номеру';search.setAttribute('aria-label','Поиск по итогам декабря');
+   function picker(label,field,value){
+     const s=el('select');s.setAttribute('aria-label',label);
+     s.add(new Option(label,''));
+     const values=[...new Set(list.map(r=>r[field]).filter(Boolean))];
+     for(const v of values)s.add(new Option(v+' ('+list.filter(r=>r[field]===v).length+')',v));
+     s.value=values.includes(value)?value:'';return s;
+   }
+   const group=picker(isKpi?'Все основания':'Все направления','group',yearFilter);
+   const stage=picker('Все статусы','stage',stageFilter);
+   const reset=btn('Сбросить',()=>{group.value=stage.value=search.value='';filterRows();search.focus()},'decClear');
+   filter.append(search,group,stage,reset);
+   const tally=el('p','decTally');tally.setAttribute('aria-live','polite');
+   const rows=box('decRows');
+   body.append(el('h2','',heading),el('p','hbNote',hint),filter,tally,rows);
+   function filterRows(){
+     yearFilter=group.value;stageFilter=stage.value;keyword=search.value;
+     const found=list.filter(r=>(!stageFilter||stageFilter===r.stage)&&(!yearFilter||yearFilter===r.group)&&
+       norm([r.ref,r.title,r.owner,r.helper,r.fact].join(' ')).includes(norm(keyword)));
+     reset.disabled=!(yearFilter||stageFilter||keyword);
+     tally.textContent='Показано '+found.length+' из '+list.length+'   ·   '+[...new Set(found.map(r=>r.stage))].map(s=>s+' '+found.filter(r=>r.stage===s).length).join('   ·   ');
+     if(!found.length)tally.textContent='Нет совпадений. Измените условия поиска.';
+     rows.replaceChildren();
+     for(const r of found){
+       const entry=el('details','decEntry');
+       const line=el('summary','decLine');
+       const note=[r.group,r.owner,r.helper].filter(Boolean).join(' · ');
+       const badge=el('span','decStage',r.stage);
+       badge.dataset.tone=done(r)?'done':r.stage==='Нет подтверждения'?'pending':'active';
+       line.append(el('span','decNumber',r.ref),box('decSubject',el('b','',r.title),el('small','',note)),badge,icon('right'));
+       const content=box('decDetail');
+       const add=(name,value)=>{if(value)content.append(box('decInfo',el('b','',name),el('span','',value)))};
+       if(isKpi){add('Цель',r.v[6]);add('По плану',r.v[5]);add('Результат',r.fact)}
+       else {add('Ответственный',r.owner);add('Соисполнитель',r.helper);add('Цель',r.v[9]);add('Комментарий',r.v[11]);if(!done(r))add('Следующий шаг',r.v[16])}
+       add('Срок',date(r.date));
+       if(!isKpi&&r.v[22])add('Завершено',date(r.v[22]));
+       const visit=record=>go('tasks','table',record.tab,{row:record.n,query:record.code?String(record.code):record.ref,task:record.code?String(record.code):''});
+       const related=goal=>(String(goal.v[9]||'').match(/\d+/g)||[]).map(Number);
+       const targets=isKpi?related(r).map(n=>records.get(n)).filter(Boolean):goals.filter(goal=>related(goal).includes(r.code));
+       if(targets.length){
+         const group=box('decRelated',el('b','',isKpi?'Связанные задачи':'Показатель'));
+         for(const target of targets){
+           const jump=btn(target.ref+' · '+target.title,()=>visit(target),'decJump');
+           jump.append(el('small','',target.stage),icon('right'));group.append(jump);
+         }
+         content.append(group);
+       }
+       const open=btn(isKpi?'Карточка KPI':done(r)?'Посмотреть задачу':'Открыть задачу',()=>visit(r),'decOpen','jump');
+       content.append(open);entry.append(line,content);rows.append(entry);
+     }
+   }
+   search.oninput=group.onchange=stage.onchange=filterRows;filterRows();
+ }
+ drawRows();
+}
+
 function taskTab(tab){
  if(sectionId!=='tasks'||!counter||!tab)return;
  for(const b of counter.querySelectorAll('button[data-tab]')){
@@ -1367,6 +1572,10 @@ function go(k,view,tab,focus,recalculate=false){
   if(k!=='tasks'||inGroup(k).some(t=>t!==source.archive))counter.append(raw);
   if(k==='tasks'){
    raw.dataset.tab='main';
+   if(inGroup(k).some(t=>t.key==='marketing:6')){
+     const december=btn('Итоги декабря',decemberHome,'hbView decNav','calendar');
+     december.setAttribute('aria-pressed',String(activeView==='december'));counter.append(december);
+   }
    const check=btn('На проверке',()=>go(k,'review'),'hbView','tasks');
    check.setAttribute('aria-pressed',String(activeView==='review'));
    if(inGroup(k).some(t=>['Задачи','Поручения руководителя','Декабрь'].includes(t.title)))counter.append(check);
@@ -1385,6 +1594,7 @@ function go(k,view,tab,focus,recalculate=false){
   }
  }
  if(activeView==='review'||activeView==='done'){reviewPage(id,activeView);return}
+ if(activeView==='december'){decemberReport(id,direct);return}
  if(activeView==='all'){directory();return}
  if(activeView==='guide'){help(tab||direct,id);return}
  if(activeView==='table'&&direct){space.hidden=false;changed(direct,focus);return}
@@ -1642,7 +1852,7 @@ function draw(k,data){
  if(!tiles.childElementCount&&!grid.childElementCount){directory();return}
  summary.append(tiles,grid,more);
 }
-window.Hub={mount,reset,readState,taskTab,openArchive,tabs:t=>catalog.filter(x=>section(x)===section(t)&&x.book===t.book),invalidate};
+window.Hub={decemberHome,mount,reset,readState,taskTab,openArchive,tabs:t=>catalog.filter(x=>section(x)===section(t)&&x.book===t.book),invalidate};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
 })();
 
@@ -1684,27 +1894,6 @@ window.demoSeed = function () {
     ['Рассылки', 'Проверить приглашение на фотопрогулку', anna, 'На проверке', 1, 0, 'Короткое письмо с маршрутом и временем сбора', 'Убрала длинное вступление. В письме три точки маршрута и место встречи.'],
     ['Реклама', 'Сравнить стоимость размещений в чатах', ilya, 'В работе', 2, 2, 'Таблица цен за тысячу просмотров', 'Собраны данные по четырём районам', anna],
     ['Встречи', 'Утвердить программу обмена книгами', darya, 'На согласовании', 1, 2, 'Расписание на два часа', 'Ждём подтверждения от ведущего'],
-    ['Аналитика', 'Разобрать причины повторных визитов', anna, 'В работе', 2, -1, 'Три частых повода вернуться в мастерскую', 'Сравнить ответы гостей с журналом визитов'],
-    ['Площадки', 'Обновить маршрут до входа', ilya, 'На проверке', 1, 1, 'Схема пути от остановки', 'Добавил ориентир у арки и указал доступный вход.'],
-    ['Контент', 'Снять короткое видео о печати открыток', anna, 'К выполнению', 2, 5, 'Вертикальный ролик до 30 секунд', 'Снять подготовку краски и первый оттиск'],
-    ['Отзывы', 'Собрать вопросы о бронировании', darya, 'В работе', 2, 3, 'Пять вопросов для справочника', 'Объединить похожие формулировки'],
-    ['Реклама', 'Выбрать обложку для анонса кинопоказа', anna, 'На доработке', 1, 0, 'Обложка, читаемая на телефоне', 'Увеличьте дату и добавьте возрастное ограничение.'],
-    ['Рассылки', 'Составить календарь дайджестов', ilya, 'К выполнению', 3, null, 'Четыре выпуска с темами и датами', 'Сверить темы с расписанием встреч'],
-    ['Партнёрства', 'Согласовать формат лекции об архитектуре', darya, 'На согласовании', 2, 6, 'Тема, продолжительность и число мест', 'Обсуждаем два варианта зала'],
-    ['Площадки', 'Сверить часы работы в каталогах', anna, 'На проверке', 2, 2, 'Одинаковое расписание во всех карточках', 'Сверила пять карточек. В двух исправила часы работы по выходным.'],
-    ['Встречи', 'Подготовить материалы для коллажа', ilya, 'В работе', 2, 4, 'Двенадцать комплектов бумаги', 'Проверить запас цветного картона'],
-    ['Аналитика', 'Сопоставить клики и записи на лекцию', darya, 'В работе', 1, -2, 'Конверсия для каждого канала', 'Убрать повторные заявки из расчёта', ilya],
-    ['Контент', 'Составить подборку работ участников', anna, 'К выполнению', 3, 7, 'Галерея из восьми работ', 'Подобрать общий фон для фотографий'],
-    ['Отзывы', 'Подготовить ответы на вопросы о зале', ilya, 'На проверке', 2, 1, 'Ответы про вместимость и оборудование', 'Добавил размеры экрана и схему расстановки стульев.'],
-    ['Встречи', 'Проверить навигацию в фойе', anna, 'В работе', 3, 3, 'Указатели на входе и у лестницы', 'Проверить видимость со стороны двора'],
-    ['Рассылки', 'Выбрать тему письма для новых гостей', darya, 'На согласовании', 2, 4, 'Две темы письма для теста', 'Согласовать короткую и подробную версии', anna],
-    ['Партнёрства', 'Собрать идеи для творческой ярмарки', anna, 'К выполнению', 3, null, 'Список форматов с оценкой затрат', 'Описать условия участия'],
-    ['Реклама', 'Проверить охват анонса мастерской', ilya, 'В работе', 2, 2, 'Сводка просмотров за 48 часов', 'Сопоставить данные двух публикаций'],
-    ['Контент', 'Составить план интервью с художником', anna, 'К выполнению', 2, 8, 'Семь вопросов о творческой практике', 'Выбрать работы для обсуждения'],
-    ['Аналитика', 'Пересчитать посещаемость по дням недели', ilya, 'На доработке', 2, 3, 'Диаграмма по будням и выходным', 'Отделите групповые визиты от индивидуальных.'],
-    ['Площадки', 'Дополнить карточки в афишах', darya, 'В работе', 3, 5, 'Все карточки с категориями и назначением', 'Проверить фильтр незаполненных площадок'],
-    ['Встречи', 'Подобрать площадку для пленэра', anna, 'К выполнению', 3, 9, 'Два места с укрытием от дождя', 'Обойти набережную и сквер'],
-    ['Контент', 'Подготовить памятку для первого визита', anna, 'Готово', 2, 0, 'Одна страница с ответами для новых гостей', 'Памятка готова. Указаны вход, гардероб и доступные материалы.']
   ].map(([area, title, owner, status, priority, due, result, note, helper = ''], i) => {
     const queued = status === 'К выполнению';
     const next = {
@@ -1717,9 +1906,160 @@ window.demoSeed = function () {
       area === 'Аналитика' ? 'Ежемесячно' : 'Разово', area === 'Контент' ? 'Афиша мастерской' : '',
       '', next, helper];
   });
+  // The workshop's December plan is a snapshot. Its linked task records are live.
+  const decDate = d => '2026-12-' + String(d).padStart(2, '0');
+  const december = [
+    ['Карточки мастерской на картах', 'Готово', 4, anna, 'Высокий',
+      'Обе карточки опубликованы. На фотографиях виден вход со двора.',
+      'Обновить фотографии, часы работы и маршрут.', 'Две актуальные карточки.'],
+    ['Реклама в районе и соцсетях', 'Частично', 11, ilya, 'Высокий',
+      'Пост в районном сообществе вышел. Осталось проверить отклики на второе объявление.',
+      'Сравнить две аудитории и собрать отклики.', 'Отчёт по двум каналам.'],
+    ['День открытых дверей', 'Готово', 14, darya, 'Высокий',
+      'Гости познакомились с печатным станком и сделали пробные оттиски.',
+      'Провести экскурсию и два коротких занятия.', 'Программа проведена полностью.'],
+    ['Подарки для гостей', 'Готово', 12, anna, 'Средний',
+      'Подготовили 25 наборов открыток и передали их ведущим.',
+      'Собрать подарочные наборы к открытию.', '25 подписанных наборов.'],
+    ['Опрос об ассортименте', 'Готово', 19, ilya, 'Средний',
+      'Собрали 16 анкет. Гости выбрали блокноты, открытки и закладки.',
+      'Спросить гостей, какие изделия они хотели бы видеть на полках.', 'Три категории по итогам опроса.'],
+    ['Пробная выставка изделий', 'Частично', 22, darya, 'Высокий',
+      'Приняли керамику и текстиль. Ждём образцы третьего автора.',
+      'Согласовать приём образцов и разместить работы.', 'Работы трёх авторов с подписями.'],
+    ['Электронный каталог', 'Частично', 23, anna, 'Высокий',
+      'Опубликованы четыре карточки из восьми. Для остальных нужны фотографии.',
+      'Собрать описания и проверить форму запроса.', 'Восемь карточек с формой связи.'],
+    ['Приглашения на выставку', 'Готово', 17, ilya, 'Средний',
+      'Разослали приглашения и разместили объявление у входа.',
+      'Подготовить письмо и афишу с условиями участия.', 'Объявление на двух площадках.'],
+    ['Рекомендации гостей', 'Частично', 26, darya, 'Средний',
+      'Получили три рекомендации. По одной ещё нет ответа.',
+      'Пригласить друзей постоянных участников и проверить записи.', 'Три подтверждённые записи по рекомендации.'],
+    ['Возвращение участников', 'Частично', 27, anna, 'Высокий',
+      'Шесть человек получили письмо. Предстоит связаться ещё с четырьмя.',
+      'Уточнить причины перерыва и предложить новое занятие.', 'Связаться с десятью участниками.'],
+    ['Повторные заказы', 'Частично', 29, ilya, 'Средний',
+      'Один заказ на открытки подтверждён. Ждём ответа по второму тиражу.',
+      'Предложить повторную печать участникам мастерской.', 'Два подтверждённых заказа.'],
+    ['Упаковка и фирменная лента', 'Частично', 21, anna, 'Средний',
+      'Эскиз ленты готов. Нужно проверить оттиск на пробной коробке.',
+      'Согласовать размер ленты и цвет печати.', 'Утверждённый образец упаковки.'],
+    ['Комплект одежды для команды', 'Готово', 13, darya, 'Средний',
+      'Согласовали образец костюма и передали размеры в пошив.',
+      'Проверить посадку толстовки и брюк.', 'Согласованный комплект и заказ.'],
+    ['Материалы для авторов', 'Готово', 9, anna, 'Высокий',
+      'Собрали буклет с примерами работ и условиями участия.',
+      'Описать формат выставки и порядок передачи изделий.', 'Один буклет для новых авторов.'],
+    ['Схема движения изделий', 'Нет подтверждения', 24, ilya, 'Средний',
+      'Согласованной схемы пока нет. Запросить её у хранителя мастерской.',
+      'Показать путь от приёма работы до выдачи.', 'Проверенная схема для памятки.'],
+    ['Персонажи мастерской', 'Частично', 27, anna, 'Средний',
+      'Образы готовы для афиши и письма. Осталось оформить открытку.',
+      'Согласовать позы и цвета персонажей.', 'Три примера применения.'],
+    ['Декабрьские акции', 'Частично', 28, darya, 'Высокий',
+      'Открыли запись на семейное занятие и парную печать. Акция для школьных групп ждёт согласования.',
+      'Уточнить условия участия и учёт записей.', 'Три запущенные акции.'],
+    ['Проверка зала перед открытием', 'Частично', 13, ilya, 'Высокий',
+      'Навигацию проверили. В журнале ещё нужно отметить исправленные замечания.',
+      'Осмотреть вход, полки и рабочие места.', 'Заполненный лист проверки.']
+  ].map(([title, status, due, owner, priority, fact, action, goal], i) => [
+    'KPI ' + String(i + 1).padStart(2, '0'), title, status, decDate(due),
+    fact, action, goal, owner, priority, '—', 'KPI'
+  ]);
+  // IDs 101–136 belong to the same selection even after an item moves to the archive.
+  const archive = [];
+  function planTask(id, kpi, area, title, owner, due, result, note, status = 'Готово', helper = '') {
+    const indicator = december[kpi - 1];
+    indicator[9] = (indicator[9] === '—' ? '№ ' : indicator[9] + ', ') + id;
+    const finished = status === 'Готово';
+    const start = decDate(Math.max(1, due - 5));
+    const accepted = status === 'К выполнению' ? '' : decDate(Math.max(1, due - 4));
+    const row = [id, area, title, owner, status, start, accepted, indicator[8] === 'Высокий' ? 1 : 2,
+      decDate(due), result, '', indicator[0] + ' · ' + (finished ? note : indicator[1]),
+      '', 'Разово', '', '', finished ? '' : note, helper];
+    if (finished) archive.push([...row, decDate(due)]);
+    else tasks.push(row);
+  }
+  planTask(101, 3, 'Оформление', 'Повесить вывеску мастерской', anna, 10,
+    'Название видно со стороны переулка', 'Проверили вывеску после установки.', 'Готово', ilya);
+  planTask(102, 3, 'Оформление', 'Оформить вход в мастерскую', ilya, 11,
+    'Часы работы на входной двери', 'Табличка закреплена на уровне глаз.', 'Готово', anna);
+  planTask(103, 18, 'Встречи', 'Расставить рабочие столы', anna, 12,
+    'Свободный проход к печатному станку', 'Столы расставлены, проход проверен.');
+  planTask(104, 13, 'Одежда', 'Заказать костюмы для ведущих', darya, 13,
+    'Заказ на толстовки и брюки', 'Мастер принял размеры и подтвердил заказ.', 'Готово', anna);
+  planTask(105, 8, 'Реклама', 'Организовать раздачу приглашений', anna, 15,
+    'Время и место раздачи согласованы', 'Приглашения передали у входа в галерею.');
+  planTask(106, 1, 'Площадки', 'Сфотографировать вход со двора', ilya, 3,
+    'Два ракурса от арки', 'Выбрали дневную и вечернюю фотографии.');
+  planTask(107, 1, 'Площадки', 'Сверить маршрут на картах', ilya, 4,
+    'Две карточки с точкой входа', 'Проверили маршрут от остановки до двери.');
+  planTask(108, 2, 'Реклама', 'Разместить анонс в районном сообществе', ilya, 8,
+    'Пост о мастерской', 'Анонс опубликован в ленте района.');
+  planTask(109, 3, 'Встречи', 'Провести экскурсию и два занятия', darya, 14,
+    'Гости попробовали ручную печать', 'Обе группы сделали пробные оттиски.');
+  planTask(110, 4, 'Подарки', 'Напечатать серию зимних открыток', ilya, 10,
+    'Три зимних сюжета', 'Тираж напечатан и отсортирован.');
+  planTask(111, 4, 'Подарки', 'Собрать подарки к открытию', darya, 12,
+    '25 наборов', 'Ведущие получили наборы открыток.');
+  planTask(112, 5, 'Аналитика', 'Опросить гостей после занятия', ilya, 17,
+    'Анкеты о выборе изделий', 'Собрали 16 анкет.');
+  planTask(113, 5, 'Аналитика', 'Выбрать три категории для полок', ilya, 19,
+    'Сводка ответов', 'В тройке лидеров блокноты, открытки и закладки.');
+  planTask(114, 6, 'Выставка', 'Принять керамику и текстиль', darya, 19,
+    'Карточки приёма для двух авторов', 'Подписали изделия и закрепили места на полках.');
+  planTask(115, 7, 'Каталог', 'Опубликовать первую часть каталога', ilya, 20,
+    'Четыре карточки с фотографиями', 'Четыре карточки доступны для просмотра.');
+  planTask(116, 8, 'Рассылки', 'Отправить приглашения авторам', ilya, 16,
+    'Письма с условиями выставки', 'Письма отправлены, ответы внесены в список.');
+  planTask(117, 8, 'Выставка', 'Разместить афишу выставки у входа', ilya, 17,
+    'Объявление на стенде', 'Рядом с датой указаны условия участия.');
+  planTask(118, 9, 'Рассылки', 'Проверить рекомендации участников', darya, 21,
+    'У каждой рекомендации отмечен ответ', 'Подтверждены две записи, ещё один гость думает.');
+  planTask(119, 10, 'Рассылки', 'Отправить первое письмо прежним гостям', ilya, 22,
+    'Шесть персональных писем', 'Приглашения доставлены шести участникам.');
+  planTask(120, 11, 'Заказы', 'Подтвердить повторную печать открыток', ilya, 24,
+    'Первый повторный заказ', 'Тираж и дата выдачи согласованы.');
+  planTask(121, 12, 'Упаковка', 'Нарисовать эскиз ленты для коробок', darya, 20,
+    'Образец рисунка в масштабе', 'Эскиз передали печатнику.');
+  planTask(122, 14, 'Партнёрства', 'Подготовить буклет для авторов', darya, 9,
+    'Условия участия и примеры работ', 'Буклет с фотографиями и порядком приёма готов.');
+  planTask(123, 16, 'Контент', 'Нарисовать персонажей для афиши и письма', ilya, 23,
+    'Два варианта иллюстрации', 'Макеты проверили на экране и в печати.');
+  planTask(124, 17, 'Реклама', 'Открыть запись на две акции', darya, 25,
+    'Две формы записи', 'Семейное занятие и парная печать доступны для записи.');
+  planTask(125, 2, 'Реклама', 'Сравнить отклики на два объявления', anna, 29,
+    'Число записей по каждому каналу', 'Запросить статистику второго объявления.', 'К выполнению');
+  planTask(126, 2, 'Площадки', 'Оценить продвижение мастерской на картах', anna, 30,
+    'Два варианта с учётом переходов', 'Проверить, как считать обращения из карточки.', 'К выполнению');
+  planTask(127, 7, 'Каталог', 'Снять вторую серию изделий', ilya, 30,
+    'Фото для четырёх карточек', 'Договориться о времени съёмки.', 'К выполнению');
+  planTask(128, 10, 'Рассылки', 'Связаться с оставшимися участниками', darya, 29,
+    'Четыре персональных предложения', 'Сверить список с первой рассылкой.', 'К выполнению');
+  planTask(129, 18, 'Встречи', 'Завершить журнал проверки зала', ilya, 29,
+    'Устранённые замечания отмечены', 'Внести результаты повторного обхода.', 'К выполнению');
+  planTask(130, 6, 'Выставка', 'Согласовать передачу работ третьего автора', darya, 30,
+    'Дата и время приёма образцов', 'Дождаться ответа автора.', 'На согласовании');
+  planTask(131, 9, 'Встречи', 'Подтвердить третью запись по рекомендации', darya, 30,
+    'Выбранное гостем занятие', 'Уточнить удобное время.', 'На согласовании');
+  planTask(132, 11, 'Заказы', 'Уточнить второй повторный тираж', ilya, 29,
+    'Согласованное количество открыток', 'Получить подтверждение заказчика.', 'На согласовании');
+  planTask(133, 15, 'Выставка', 'Согласовать схему движения изделий', ilya, 30,
+    'Утверждённый путь от приёма до выдачи', 'Получить ответ хранителя.', 'На согласовании');
+  planTask(134, 17, 'Реклама', 'Утвердить акцию для школьных групп', darya, 31,
+    'Условия групповой записи', 'Согласовать вместимость зала с ведущим.', 'На согласовании');
+  planTask(135, 12, 'Упаковка', 'Проверить пробную печать на коробке', ilya, 29,
+    'Читаемый рисунок на сгибе', 'Сравнить оттиски на двух видах картона.', 'В работе');
+  planTask(136, 16, 'Контент', 'Добавить персонажей на открытку', darya, 30,
+    'Третий пример оформления', 'Проверить цвета на пробном отпечатке.', 'В работе');
   tab('marketing:1', 'Задачи', taskHeaders, tasks, taskDates, [7], true, 4);
+  tab('marketing:6', 'Декабрь', [
+    '№', 'KPI / задача', 'Статус', 'Срок', 'Факт и следующий шаг', 'Действия по плану',
+    'Ожидаемый результат', 'Ответственные', 'Приоритет', 'В общем списке', 'Источник'
+  ], december, [3], [], false, 4);
 
-  const archive = [], budget = [], visits = [], chats = [], ratings = [], reviews = [];
+  const budget = [], visits = [], chats = [], ratings = [], reviews = [];
   const completed = [
     ['Контент', 'Выпустить афишу месяца', 'Готовы версии для печати и экрана.'],
     ['Встречи', 'Сверить расписание мастерских', 'Время занятий подтверждено.'],
@@ -1886,7 +2226,7 @@ window.demoSeed = function () {
   // Keep the other sample colleague in the records and assignment lists only.
   const names = [people.member,'Илья Серов',people.admin];
   const tasks = 'marketing:1', archive = 'marketing:2', budget = 'marketing:3';
-  const registry = 'marketing:4', mine = 'marketing:mine';
+  const registry = 'marketing:4', december = 'marketing:6', mine = 'marketing:mine';
   const sections = [
     ['Бюджет',[budget]],['Площадки',[registry]],['Рассылки',['mailings:1','mailings:2']],
     ['Районные чаты',['chats:1']],['СтаNция',['station:1']],['Рейтинги',['ratings:1']],['Отзывы',['reviews:1']]
@@ -1905,29 +2245,54 @@ window.demoSeed = function () {
   const fail = code => { throw Object.assign(new Error(code),{code}); };
   let state, storage, snapshot, role = 'member';
 
+  function prepareTab(t) {
+    const startRow = t.startRow || 2;
+    const headers = [...t.headers];
+    // The archive card reads the completion date in column W.
+    if (t.key === archive && headers.length === 19) headers.splice(18,0,'','','','');
+    const rows = t.rows.map((raw,i) => {
+      const values = raw.map(v => String(v ?? ''));
+      if (t.key === archive && values.length === 19) values.splice(18,0,'','','','');
+      return {row:startRow+i,version:token(),values:headers.map((_,j) => values[j] || '')};
+    });
+    const dateColumns = t.key === archive
+      ? unique([...(t.dateColumns || []).filter(i => i !== 18),22])
+      : t.dateColumns || [];
+    return {...t,headers,rows,startRow,dateColumns,numericColumns:t.numericColumns || []};
+  }
+
   function initialState() {
     const seed = window.demoSeed();
     const tabs = {};
-    for (const t of seed.tabs) {
-      const startRow = t.startRow || 2;
-      const headers = [...t.headers];
-      // The archive card reads the completion date in column W.
-      if (t.key === archive && headers.length === 19) headers.splice(18,0,'','','','');
-      const rows = t.rows.map((raw,i) => {
-        const values = raw.map(v => String(v ?? ''));
-        if (t.key === archive && values.length === 19) values.splice(18,0,'','','','');
-        return {row:startRow+i,version:token(),values:headers.map((_,j) => values[j] || '')};
-      });
-      tabs[t.key] = {...t,headers,rows,startRow,dateColumns:t.dateColumns || [],numericColumns:t.numericColumns || []};
-      if (t.key === archive) tabs[t.key].dateColumns = unique([...(t.dateColumns || []).filter(i => i !== 18),22]);
-    }
+    for (const t of seed.tabs) tabs[t.key] = prepareTab(t);
     const platforms = seed.platforms.map((p,i) => platform(p,i+2));
     const history = [];
     for (const r of tabs[tasks].rows.filter(r => r.values[4] === 'На проверке').slice(0,3)) {
       history.push({ts:Date.now()-(history.length+1)*3600000,name:r.values[3] || names[0],
         tab:tasks,n:r.row,task:r.values[0],action:'Изменение',field:'Статус',old:'В работе',value:'На проверке'});
     }
-    return {tabs,platforms,history,hiddenForMember:[]};
+    return {tabs,platforms,history,hiddenForMember:[],decemberTasksAdded:true};
+  }
+
+  function addDecemberExamples(saved) {
+    if (saved.decemberTasksAdded && saved.tabs[december]) return false;
+    const seed = window.demoSeed();
+    const example = key => prepareTab(seed.tabs.find(t => t.key === key));
+    if (!saved.tabs[december]) saved.tabs[december] = example(december);
+    // Match by task ID across both lists so moved and edited records always win.
+    const occupied = new Set([tasks,archive].flatMap(key => saved.tabs[key].rows.map(r => Number(r.values[0]))));
+    for (const key of [tasks,archive]) {
+      const target = saved.tabs[key];
+      let n = nextRow(target);
+      for (const row of example(key).rows) {
+        const id = Number(row.values[0]);
+        if (!(id >= 101 && id <= 136) || occupied.has(id)) continue;
+        target.rows.push({...row,row:n++});
+        occupied.add(id);
+      }
+    }
+    saved.decemberTasksAdded = true;
+    return true;
   }
 
   function persist() {
@@ -1952,7 +2317,7 @@ window.demoSeed = function () {
       try {
         const saved = raw && JSON.parse(raw);
         if (saved?.tabs?.[tasks]?.rows && saved.tabs[archive]?.rows && saved.platforms && saved.history) {
-          // Retain earlier test records, updating only the built-in guide.
+          // Add missing examples without replacing local edits, history or role grants.
           if(!Array.isArray(saved.hiddenForMember)){
             saved.hiddenForMember=[];
             const rules=window.demoSeed().tabs.find(t=>t.key==='marketing:5');
@@ -1960,6 +2325,7 @@ window.demoSeed = function () {
           }
           snapshot = raw;
           state = saved;
+          if (addDecemberExamples(saved)) persist();
           return;
         }
       } catch { /* Missing or unreadable demo state is safe to rebuild. */ }
@@ -1968,7 +2334,7 @@ window.demoSeed = function () {
     persist();
   }
   const tab = key => Object.hasOwn(state.tabs,key) ? state.tabs[key] : fail('NOT_FOUND');
-  const canEdit = t => t.key !== archive && (t.key === registry || !!t.editable);
+  const canEdit = t => t.key !== archive && t.key !== december && (t.key === registry || !!t.editable);
   const reviewer = () => role === 'admin';
   const visible = (key,id=role) => id==='admin'||!state.hiddenForMember.includes(key);
   function grants() {
@@ -2042,7 +2408,7 @@ window.demoSeed = function () {
     if (summary) return result;
     return {...result,headers:t.headers,headerRow:t.startRow-1,choices:options(t),newWritable:writable,
       canAdd,required:required[t.key] || [],personal,sourceKey:personal ? tasks : null,reviewer:reviewer(),
-      taskStatus:task ? 4 : null,dateColumns:t.dateColumns,dateTimeColumns:[],numericColumns:t.numericColumns,links:{}};
+      taskStatus:task ? 4 : t.key === december ? 2 : null,dateColumns:t.dateColumns,dateTimeColumns:[],numericColumns:t.numericColumns,links:{}};
   }
   function text(value) {
     if (typeof value !== 'string' || value.length > 40000 || value.includes('\0')) fail('VALIDATION');
@@ -2789,7 +3155,10 @@ $('rowForm').onsubmit=async e=>{
    title.textContent='Демо · '+roles[role];
    note.textContent=window.demoApi.persistent?'Изменения видны только в этом браузере':'Изменения сохранятся до перезагрузки страницы';
    change.type='button';change.id='switchDemoRole';change.textContent='Сменить роль';change.onclick=pick;
-   label.append(title,note);bar.append(label,change);
+   const month=document.createElement('button');
+   month.type='button';month.className='decQuick';month.textContent='Итоги декабря';
+   month.onclick=()=>window.Hub.decemberHome();
+   label.append(title,note);bar.append(label,month,change);
    document.querySelector('#hub .hbContent').prepend(bar);
    window.scrollTo(0,0);
  }
@@ -2819,6 +3188,9 @@ $('rowForm').onsubmit=async e=>{
  };
  $('restartDemo').onclick=reset;
  for(const el of document.querySelectorAll('#welcome [data-role]'))el.onclick=()=>enter(el.dataset.role);
+ const direct=()=>{enter('member');window.Hub.decemberHome()};
+ $('decemberDemo').onclick=direct;
+ if(location.hash==='#december')direct();
 })();
 
 </script></body>
